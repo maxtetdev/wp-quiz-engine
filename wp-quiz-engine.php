@@ -21,7 +21,6 @@ require_once WQE_DIR . 'includes/class-add-new.php';
 require_once WQE_DIR . 'includes/core/class-assets.php';
 // Старые типы — пока классом, подключаются сверху.
 
-require_once WQE_DIR . 'includes/types/class-type-markwords.php';
 require_once WQE_DIR . 'includes/types/class-type-dialogcards.php';
 require_once WQE_DIR . 'includes/types/class-type-question-set.php';
 require_once WQE_DIR . 'includes/class-insert.php';
@@ -32,7 +31,6 @@ add_action('plugins_loaded', function () {
     // и возвращают готовый инстанс — регистрируем сразу.
     WQE_Registry::autoload();
 
-    WQE_Registry::register(new WQE_Type_MarkWords());
     WQE_Registry::register(new WQE_Type_DialogCards());
     WQE_Registry::register(new WQE_Type_QuestionSet());
 
