@@ -1,0 +1,41 @@
+.wqe-form-dragwords { max-width: 100%; }
+.wqe-form-dragwords .wqe-form-title {
+    font-size: 1em; font-weight: 600; color: #1d2327;
+    margin: 1rem 0 .35rem; letter-spacing: 0;
+}
+.wqe-form-dragwords .wqe-form-title:first-child { margin-top: 0; }
+.wqe-form-dragwords .wqe-form-help {
+    font-size: .9em; color: #50575e; margin: 0 0 .5rem;
+}
+.wqe-form-dragwords .wp-editor-wrap { margin: .2rem 0 .6rem; }
+.wqe-form-dragwords .wqe-distractor-row { display:flex; gap:.4rem; margin:.3rem 0; }
+.wqe-form-dragwords .wqe-distractor-row input { flex:1; }
+.wqe-form-dragwords .wqe-form-box {
+    border: 1px solid #e3e6ec; border-radius: 8px;
+    padding: .9rem 1rem; margin: 1rem 0;
+}
+.wqe-form-dragwords .wqe-form-box .wqe-form-row {
+    display:flex; gap:1.5rem; flex-wrap:wrap; margin:.4rem 0;
+}
+.wqe-form-dragwords .wqe-form-box label { display:flex; flex-direction:column; gap:.25rem; font-size:.95em; }
+.wqe-form-dragwords .wqe-form-box input[type="number"] { width: 8em; }
+.wqe-form-dragwords .wqe-form-box .description { font-size:.85em; color:#50575e; }
+.wqe-form-dragwords details > summary {
+    font-size: 1em; font-weight: 600; color: #1d2327; cursor: pointer;
+}
+.wqe-form-dragwords details[open] > summary { margin-bottom: .5rem; }
+
+.wqe-gap-preview-select.is-correct {
+    border-color: #16a34a !important;
+    color: #166534 !important;
+    background: #f0fdf4 !important;
+}
+.wqe-gap-preview-select.is-wrong {
+    border-color: #dc2626 !important;
+    color: #991b1b !important;
+    background: #fef2f2 !important;
+}
+.wqe-dragwords-legend { font-size:.82em; opacity:.75; margin-top:.35rem; }
+.wqe-dragwords-legend .sw { display:inline-block; width:.9em; height:.9em; border-radius:3px; vertical-align:-2px; margin-right:.25em; }
+.wqe-dragwords-legend .sw.g { background:#bbf7d0; border:1px solid #16a34a; }
+.wqe-dragwords-legend .sw.r { background:#fecaca; border:1px solid #dc2626; }

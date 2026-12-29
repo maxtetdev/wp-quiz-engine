@@ -1,0 +1,95 @@
+.wqe[data-wqe-type="dragwords"] .wqe-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+.wqe[data-wqe-type="dragwords"] .wqe-chip {
+    background: #f6f7f7;
+    border: 1px solid #d3d7de;
+    border-radius: 6px;
+    padding: .35rem .8rem;
+    cursor: pointer;
+    user-select: none;
+}
+.wqe[data-wqe-type="dragwords"] .wqe-chip.is-selected {
+    outline: 2px solid var(--wqe-accent, #2563eb);
+}
+.wqe[data-wqe-type="dragwords"] .wqe-chip.is-used {
+    opacity: .4;
+    pointer-events: none;
+}
+.wqe[data-wqe-type="dragwords"] .wqe-drop {
+    display: inline-block;
+    min-width: 4em;
+    border-bottom: 2px solid var(--wqe-accent, #2563eb);
+    padding: .1rem .5rem;
+    margin: 0 .2rem;
+    cursor: pointer;
+    text-align: center;
+    vertical-align: middle;
+}
+.wqe[data-wqe-type="dragwords"] .wqe-drop.is-correct {
+    border-color: #16a34a;
+    background: #f0fdf4;
+    color: #166534;
+}
+.wqe[data-wqe-type="dragwords"] .wqe-drop.is-incorrect {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-submit,
+.wqe[data-wqe-type="dragwords"] .wqe-retry {
+    background: var(--wqe-accent, #2563eb) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--wqe-accent, #2563eb) !important;
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    width: auto;
+    min-width: 180px;
+    display: inline-block;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-submit:hover,
+.wqe[data-wqe-type="dragwords"] .wqe-retry:hover {
+    filter: brightness(0.95);
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-chip {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1;
+    color: #1d2327 !important;
+    opacity: 1;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-chip:hover {
+    border-color: #94a3b8;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-chip.is-selected {
+    border-color: var(--wqe-accent, #2563eb) !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    background: #ffffff !important;
+    color: #1d2327 !important;
+    opacity: 1;
+    outline: none;
+}
+
+.wqe[data-wqe-type="dragwords"] .wqe-correct-answer {
+    color: #16a34a;
+    font-weight: 600;
+    margin-left: 0.35rem;
+}
+

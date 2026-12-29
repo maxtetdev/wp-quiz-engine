@@ -1,0 +1,218 @@
+/* ============================================================
+   WP Quiz Engine — фронтенд-стили
+   Секции:
+     01. Контейнер .wqe и переменные
+     02. Вопрос и варианты (MCQ / True-False)
+     03. Кнопка «Проверить» и обратная связь
+     04. Fill in the Blanks (input + select)
+     05. Drag the Words (чипсы + зоны)
+     06. Mark the Words
+     07. Question Set
+     08. Dialog Cards
+     09. Точечный фидбэк по вариантам MCQ
+   ============================================================ */
+
+/* ---- 01. Контейнер и переменные ----------------------------- */
+.wqe {
+  --wqe-accent: #2563eb;
+  --wqe-radius: 10px;
+  --wqe-gap: 1rem;
+  --wqe-font: inherit;
+  --wqe-max-width: 100%;
+
+  max-width: var(--wqe-max-width);
+  font-family: var(--wqe-font);
+  container-type: inline-size;
+  display: grid;
+  gap: var(--wqe-gap);
+}
+
+/* ---- 02. Вопрос и варианты ---------------------------------- */
+.wqe-q { font-size: clamp(1rem, 2.5cqi + .85rem, 1.25rem); }
+
+.wqe-options { display: grid; gap: .5rem; }
+
+.wqe-opt {
+  display: flex; gap: .6rem; align-items: flex-start;
+  padding: .65rem .85rem; cursor: pointer;
+  border: 1px solid #d4d7dd; border-radius: var(--wqe-radius);
+  transition: border-color .15s, background .15s;
+}
+.wqe-opt:has(input:checked) {
+  border-color: var(--wqe-accent);
+  background: color-mix(in srgb, var(--wqe-accent) 8%, transparent);
+}
+.wqe-opt:focus-within { outline: 2px solid var(--wqe-accent); outline-offset: 2px; }
+.wqe-opt-wrap.is-correct .wqe-opt { border-color: #16a34a; background: #f0fdf4; }
+.wqe-opt-wrap.is-wrong   .wqe-opt { border-color: #dc2626; background: #fef2f2; }
+.wqe-opt-wrap.is-missed  .wqe-opt { border-color: #f59e0b; background: #fffbeb; }
+
+/* True/False и Single Choice Set */
+.wqe-tf-opt.is-correct,  .wqe-scs-opt.is-correct  { border-color:#16a34a; background:#f0fdf4; }
+.wqe-tf-opt.is-wrong,    .wqe-scs-opt.is-wrong    { border-color:#dc2626; background:#fef2f2; }
+.wqe-tf-opt.is-missed,   .wqe-scs-opt.is-missed   { border-color:#f59e0b; background:#fffbeb; }
+
+/* ---- 03. Кнопка и общая обратная связь ---------------------- */
+.wqe-submit {
+  justify-self: start; padding: .6rem 1.2rem; border: 0;
+  border-radius: var(--wqe-radius); font: inherit; cursor: pointer;
+  background: var(--wqe-accent); color: #fff;
+}
+.wqe-submit:disabled { opacity: .6; cursor: default; }
+
+.wqe-feedback { min-height: 1.2em; font-size: .95rem; }
+.wqe-feedback.is-ok  { color: #15803d; }
+.wqe-feedback.is-bad { color: #b91c1c; }
+
+/* ---- 04. Fill in the Blanks -------------------------------- */
+.wqe-gapfill { line-height: 1.9; }
+
+/* Текстовый пропуск: подчёркивание + центрирование */
+.wqe-gap {
+  display: inline-block; min-width: 6ch; max-width: 100%;
+  padding: .1em .4em; font: inherit;
+  border: 0; border-bottom: 2px solid var(--wqe-accent);
+  background: transparent; text-align: center;
+}
+.wqe-gap:focus { outline: 2px solid var(--wqe-accent); outline-offset: 1px; }
+
+/* Выпадающий пропуск */
+.wqe-gap-select {
+  display: inline-block;
+  padding: .15em .4em;
+  margin: 0 .1em;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: .95em;
+  vertical-align: baseline;
+  min-width: 4em;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.wqe-gapfill.is-checked .wqe-gap[data-gap-correct="1"],
+.wqe-gapfill.is-checked .wqe-gap-select[data-gap-correct="1"] {
+  border-color: #16a34a; background: #f0fdf4; color: #166534;
+}
+.wqe-gapfill.is-checked .wqe-gap[data-gap-correct="0"],
+.wqe-gapfill.is-checked .wqe-gap-select[data-gap-correct="0"] {
+  border-color: #dc2626; background: #fef2f2; color: #991b1b;
+}
+
+/* Покраска полей после проверки (динамически из wqe.js) */
+.wqe-gapfill.is-checked [data-gap-correct="1"] { border-color: #16a34a; background: #f0fdf4; }
+.wqe-gapfill.is-checked [data-gap-correct="0"] { border-color: #dc2626; background: #fef2f2; }
+
+
+/* ---- 05. Drag the Words ------------------------------------ */
+.wqe-bank {
+  display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem;
+  border: 1px dashed #cbd0d8; border-radius: var(--wqe-radius);
+}
+.wqe-chips {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  margin: .5rem 0 1rem;
+}
+.wqe-chip {
+  padding: .25rem .7rem; border-radius: calc(var(--wqe-radius) - 4px);
+  border: 1px solid var(--wqe-accent); background: #fff; cursor: grab;
+  font: inherit; touch-action: manipulation;
+}
+.wqe-chip .katex, .wqe-drop .katex { pointer-events: none; }
+.wqe-chip.is-picked { background: var(--wqe-accent); color: #fff; }
+.wqe-chip[hidden] { display: none; }
+.wqe-chip.is-correct { background: #f0fdf4; border-color: #16a34a; color: #166534; }
+.wqe-chip.is-wrong   { background: #fef2f2; border-color: #dc2626; color: #991b1b; }
+.wqe-chip.is-correct.is-picked { background: #16a34a; color: #fff; }
+.wqe-chip.is-wrong.is-picked   { background: #dc2626; color: #fff; }
+
+.wqe-drop {
+  display: inline-block; min-width: 6ch; padding: 0 .4em;
+  border-bottom: 2px dashed var(--wqe-accent);
+  vertical-align: baseline; cursor: pointer;
+}
+.wqe-drop[data-gap-correct="1"] {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #166534;
+}
+.wqe-drop[data-gap-correct="0"] {
+  border-color: #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.wqe-drop:empty::before { content: "…"; opacity: .5; }
+.wqe-drop:focus-visible { outline: 2px solid var(--wqe-accent); outline-offset: 2px; }
+
+/* Drag the words — пропуски после проверки */
+.wqe-drop.is-correct { border-color:#16a34a; background:#f0fdf4; color:#166534; }
+.wqe-drop.is-wrong   { border-color:#dc2626; background:#fef2f2; color:#991b1b; }
+
+@media (forced-colors: active) {
+  .wqe-word.is-correct, .wqe-word.is-wrong, .wqe-word.is-missed,
+  .wqe-opt-wrap.is-correct, .wqe-opt-wrap.is-wrong, .wqe-opt-wrap.is-missed,
+  .wqe-tf-opt.is-correct, .wqe-tf-opt.is-wrong, .wqe-tf-opt.is-missed,
+  .wqe-drop.is-correct, .wqe-drop.is-wrong { outline:2px solid; }
+}
+
+/* ---- 06. Mark the Words ------------------------------------ */
+.wqe-words { line-height: 2.1; }
+.wqe-word {
+  padding: .1em .3em; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; font: inherit; cursor: pointer;
+}
+.wqe-word:hover { border-color: #cbd0d8; }
+.wqe-word[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--wqe-accent) 16%, transparent);
+  border-color: var(--wqe-accent);
+}
+
+/* Mark the words */
+.wqe-word.is-correct { background:#dcfce7; color:#166534; text-decoration:underline; }
+.wqe-word.is-wrong   { background:#fee2e2; color:#991b1b; text-decoration:line-through; }
+.wqe-word.is-missed  { background:#fef3c7; color:#92400e; outline:2px dashed #f59e0b; }
+
+/* ---- 07. Question Set -------------------------------------- */
+.wqe-set { display: grid; gap: calc(var(--wqe-gap) * 1.5); }
+.wqe-set-item { padding: .9rem; border: 1px solid #e3e6ec; border-radius: var(--wqe-radius); }
+.wqe-child { gap: calc(var(--wqe-gap) * .8); }
+
+/* ---- 08. Dialog Cards -------------------------------------- */
+.wqe-cards { position: relative; }
+.wqe-card {
+  display: grid; gap: .5rem; min-height: 8rem; padding: 1.1rem;
+  border: 1px solid #d4d7dd; border-radius: var(--wqe-radius);
+  background: #fff;
+}
+.wqe-card-front, .wqe-card-back { font-size: clamp(1rem, 2.5cqi + .85rem, 1.25rem); }
+.wqe-card-back { color: var(--wqe-accent); }
+
+.wqe-cards-nav { display: flex; align-items: center; gap: .8rem; }
+.wqe-counter { font-size: .9rem; opacity: .7; }
+.wqe-cards-nav button,
+.wqe-actions button {
+  padding: .45rem .9rem; font: inherit; cursor: pointer;
+  border: 1px solid #d4d7dd; border-radius: var(--wqe-radius); background: #fff;
+}
+.wqe-cards-nav button:disabled { opacity: .45; cursor: default; }
+
+/* ---- 09. Точечный фидбэк по вариантам MCQ ------------------ */
+.wqe-opt-wrap { display: grid; gap: .35rem; }
+.wqe-opt-feedback {
+  margin: -.2rem 0 .4rem 2rem; padding: .4rem .6rem;
+  font-size: .92em; border-left: 3px solid var(--wqe-accent);
+  background: color-mix(in srgb, var(--wqe-accent) 6%, transparent);
+}
+
+/* ---- Адаптив (container queries) --------------------------- */
+@container (min-width: 640px) {
+  .wqe-options { grid-template-columns: 1fr 1fr; }
+}
+
+@container (max-width: 480px) {
+  .wqe-cards-nav { flex-wrap: wrap; }
+  .wqe-card { padding: .8rem; }
+}
